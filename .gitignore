@@ -1,0 +1,31 @@
+# macOS metadata, anywhere
+.DS_Store
+**/.DS_Store
+
+# C/C++ compiled outputs, anywhere
+*.o
+*.out
+*.exe
+*.a
+*.so
+*.dylib
+
+# Common compiled binary names, anywhere
+main
+a.out
+
+# Build folders, anywhere
+build/
+bin/
+**/build/
+**/bin/
+
+# Temp/log files, anywhere
+*.tmp
+*.log
+
+# Editor/IDE files, anywhere
+.vscode/
+.idea/
+**/.vscode/
+**/.idea/
