@@ -93,8 +93,8 @@ typedef struct rectangle_t {
 	float perimeter;
 } rectangle_t;
 
-void file_read( char *name, rectangle_t rct[], int *num) {
-	FILE *fin = fopen(name, "r");
+void file_read(char* filename, rectangle_t recs[], int *num) {
+	FILE *fin = fopen(filename, "r");
 	if (fin == NULL) {
 		perror("Input file not readable!\n");
 		exit(EXIT_FAILURE);
@@ -102,24 +102,24 @@ void file_read( char *name, rectangle_t rct[], int *num) {
 	float x, y, l1, l2;
 	int i;
 	*num = 0;
-	while (fscanf(fin, "%s%f%f", name, &x, &y) != EOF && *num < 50) {
+	while (fscanf(fin, "%s%f%f", filename, &x, &y) != EOF && *num < 50) {
 		for (i = 0; i < *num; i++)
-			if (strcmp(name, rct[i].code) == 0)
+			if (strcmp(filename, recs[i].code) == 0)
 				break;
 		if (i == *num) {
 			/* rectangle NOT found: first point */
-			strcpy(rct[i].code, name);
-			rct[i].p1.x = x;
-			rct[i].p1.y = y;
+			strcpy(recs[i].code, filename);
+			recs[i].p1.x = x;
+			recs[i].p1.y = y;
 			*num = *num + 1;
 		} else {
 			/* rectangle found: second point */
-			rct[i].p2.x = x;
-			rct[i].p2.y = y;
-			l1 = fabs(x - rct[i].p1.x);
-      		l2 = fabs(y - rct[i].p1.y);
-			rct[i].area = l1 * l2;
-			rct[i].perimeter = 2 * (l1 + l2);
+			recs[i].p2.x = x;
+			recs[i].p2.y = y;
+			l1 = fabs(x - recs[i].p1.x);
+      		l2 = fabs(y - recs[i].p1.y);
+			recs[i].area = l1 * l2;
+			recs[i].perimeter = 2 * (l1 + l2);
 		}
 	}
 	fclose(fin);
@@ -127,59 +127,52 @@ void file_read( char *name, rectangle_t rct[], int *num) {
 }
 
 
-void sort1(rectangle_t rct[], int num_rct) {
-	rectangle_t current;
-	int i, j;
-	for (i = 1; i < num_rct; i++) {
-		current = rct[i];
-		j = i;
-		while ((--j >= 0) && (current.area > rct[j].area))
-		{
-			rct[j + 1] = rct[j];
-		}
-		rct[j + 1] = current;
-	}
-	return;
-}
-
-void sort2(rectangle_t rct[], int num_rct) {
-	rectangle_t current;
-	int i, j;
+void sort1(rectangle_t recs[], int num_rct) {
 	for (int i = 1; i < num_rct; i++) {
-		current = rct[i];
-		j = i;
-		while ((--j >= 0) && (current.perimeter > rct[j].perimeter)) {
-			rct[j + 1] = rct[j];
+		rectangle_t curr = recs[i];
+		int j = i;
+		while ((--j >= 0) && (curr.area > recs[j].area)) {
+			recs[j + 1] = recs[j];
 		}
-		rct[j + 1] = current;
+		recs[j + 1] = curr;
 	}
-
-	return;
 }
 
-void save(char *name, rectangle_t rct[], int num_rct) {
-	FILE* fout = fopen(name, "w");
+void sort2(rectangle_t recs[], int num_rct) {
+	rectangle_t curr;
+	for (int i = 1; i < num_rct; i++) {
+		curr = recs[i];
+		int j = i;
+		while ((--j >= 0) && (curr.perimeter > recs[j].perimeter)) {
+			recs[j + 1] = recs[j];
+		}
+		recs[j + 1] = curr;
+	}
+}
+
+void save(char* filename, rectangle_t recs[], int num_rct) {
+	FILE* fout = fopen(filename, "w");
 	if (fout == NULL) {
 		fprintf(stderr, "Input file not readable!\n");
 		return;
 	}
 	for (int i = 0; i < num_rct; i++)
-		fprintf(fout, "%s\n", rct[i].code);
+		fprintf(fout, "%s\n", recs[i].code);
 	fclose(fout);
 	return;
 }
 
 int main(int argc, char *argv[]) {
 	if (argc != 4) {
-		perror("Wrong number of parameter.\n");
-		return EXIT_FAILURE;
+		printf("Use as: %s <file_input> <area_output> <perimeter_output>", argv[0]);
+        exit(EXIT_FAILURE);
 	}
-	rectangle_t rct[50];
-	int rectangle_num;
-	file_read(argv[1], rct, &rectangle_num);
-	sort1(rct, rectangle_num);
-	save(argv[2], rct, rectangle_num);
-	sort2(rct, rectangle_num);
-	save(argv[3], rct, rectangle_num);
+	rectangle_t recs[50];
+	int n;
+	file_read(argv[1], recs, &n);
+	sort1(recs, n);
+	save(argv[2], recs, n);
+	sort2(recs, n);
+	save(argv[3], recs, n);
 	return EXIT_SUCCESS;
 }
