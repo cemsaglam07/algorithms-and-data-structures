@@ -52,25 +52,24 @@ Notice that several more options are going to be introduced during the course.
 #include <string.h>
 #include <ctype.h>
 
-typedef struct {
+typedef struct index_t {
 	char word[21];
 	int occurrences;
 } index_t;
 
-void read_words(char *name, index_t index[], int* num_ptr) {
-	FILE* fp = fopen(name, "r");;
+void read_words(char *name, index_t words[], int* num_ptr) {
+	FILE* fp = fopen(name, "r");
 	if (fp == NULL) {
 		printf("Error opening file %s.\n", name);
 		exit(EXIT_FAILURE);
 	}
 
 	int i = 0;
-	while (i < 100 && fscanf(fp, "%s", index[i].word) != EOF) {
-		index[i++].occurrences = 0;
+	while (i < 100 && fscanf(fp, "%20s", words[i].word) != EOF) {
+		words[i++].occurrences = 0;
 	}
 	*num_ptr = i;
 	fclose(fp);
-	return;
 }
 
 int is_equal(char *str1, char *str2) {
@@ -85,41 +84,39 @@ int is_equal(char *str1, char *str2) {
 	return 1;
 }
 
-void read_text(char *name, index_t index[], int n) {
+void read_text(char *name, index_t words[], int n) {
 	FILE *fp = fopen(name, "r");
 	if (fp == NULL) {
 		printf("Error opening file %s.\n", name);
 		exit(EXIT_FAILURE);
 	}
-	char word[101];
-	int i = 1;
-	while (fscanf(fp, "%s", word) != EOF) {
-		for (int j = 0; j < n; j++) {
-			if (is_equal(word, index[j].word) == 1) {
-				index[j].occurrences++;
+	char tmp_word[101];
+	while (fscanf(fp, "%100s", tmp_word) != EOF) {
+		for (int i = 0; i < n; i++) {
+			if (is_equal(tmp_word, words[i].word) == 1) {
+				words[i].occurrences++;
 			}
 		}
-		i++;
 	}
 	fclose(fp);
 }
 
-void display_index(index_t index[], int n) {
+void display_index(index_t words[], int n) {
 	for (int i = 0; i < n; i++) {
-		printf("%s - %d occurrence(s)\n", index[i].word, index[i].occurrences);
+		printf("%s - %d occurrence(s)\n", words[i].word, words[i].occurrences);
 	}
 }
 
 int main(int argc, char *argv[]) {
-	index_t index[100];
+	index_t words[100];
 	int n;
 	if (argc < 3) {
 		printf("Run as: %s <text_file> <word_file>\n", argv[0]);
 		return EXIT_FAILURE;
 	}
-	read_words(argv[2], index, &n);
-	read_text(argv[1], index, n);
-	display_index(index, n);
+	read_words(argv[2], words, &n);
+	read_text(argv[1], words, n);
+	display_index(words, n);
 	return EXIT_SUCCESS;
 }
 
