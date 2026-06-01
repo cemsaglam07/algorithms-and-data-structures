@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 // This function checks whether the currently selected hospitals cover every district.
-int covers_all(int **coverage_matrix, int num_districts, int selected_hospitals[], int count) {
+int covers_all(int** coverage_matrix, int num_districts, int selected_hospitals[], int count) {
     // Traverse every district
     for (int d = 0; d < num_districts; d++) {
         // Flag to check if the current district is covered by any of the selected hospitals
