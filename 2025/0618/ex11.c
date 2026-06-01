@@ -1,3 +1,18 @@
+/*
+Write the following C function:
+int word_search (char **mat, int n, char *s);
+That searches the string s into the square matrix mat of size n. The string must be stored in the matrix on contiguous
+characters, moving horizontally, vertically, or diagonally (again, only in consecutive positions). The function must
+return one (true) if the string is present, and zero (false) otherwise. For example, let us suppose that the input matrix
+mat of size four is the following:
+a b c e
+x e c s
+t d e f
+x y v w
+If s = "see" is the string to search, it is present in the matrix in elements [1,3], [2,2], and [1,1]; thus, the
+function must return one.
+*/
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

@@ -1,0 +1,34 @@
+2026-02-20:
+Ex 11: -
+Ex 12: Tree Traversal
+Ex 13: Minimum Set Cover
+
+2026-01-26:
+Ex 11: -
+Ex 12: Binary Search Tree (BST)
+Ex 13: 
+
+2025-09-12:
+Ex 11: Matrix + malloc
+Ex 12: Tree + Recursion 
+Ex 13: Permutations
+
+2025-06-18:
+Ex 11: Backtracking
+Ex 12: BST + Min-Heap
+Ex 13: Permutations
+
+2025-02-10:
+Ex 11: -
+Ex 12: Tree
+Ex 13: Minimum Set Cover
+
+2025-01-27:
+Ex 11: -
+Ex 12: 
+Ex 13: Powerset / Best
+
+2024-09-18:
+Ex 11:
+Ex 12:
+Ex 13: Minimum Set Cover
