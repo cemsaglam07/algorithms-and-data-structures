@@ -30,7 +30,9 @@ int search_recursive(char **mat, int n, char *s, int pos, int r, int c, int **vi
         return 0;
     }
     
+    // make choice
     visited[r][c] = 1;
+    // update params and backtrack
     for (int d = 0; d < 8; d++) {
         int nr = r + dr[d];
         int nc = c + dc[d];
@@ -38,14 +40,12 @@ int search_recursive(char **mat, int n, char *s, int pos, int r, int c, int **vi
             return 1;
         }
     }
-    
-    // Backtrack: unmark current cell
+    // undo choice
     visited[r][c] = 0;
     return 0;
 }
 
-// Allocate and initialize visited matrix
-int **alloc_visited(int n) {
+int** alloc_visited(int n) {
     int **visited = (int **)malloc(n * sizeof(int *));
     for (int i = 0; i < n; i++) {
         visited[i] = (int *)calloc(n, sizeof(int));
@@ -53,7 +53,6 @@ int **alloc_visited(int n) {
     return visited;
 }
 
-// Free visited matrix
 void free_visited(int **visited, int n) {
     for (int i = 0; i < n; i++) {
         free(visited[i]);
@@ -61,15 +60,11 @@ void free_visited(int **visited, int n) {
     free(visited);
 }
 
-// Main function
 int word_search(char **mat, int n, char *s) {
     if (s == NULL || s[0] == '\0') {
         return 1;  // Empty string is always found
     }
-    
     int **visited = alloc_visited(n);
-    
-    // Try starting from every cell
     for (int r = 0; r < n; r++) {
         for (int c = 0; c < n; c++) {
             if (mat[r][c] == s[0]) {

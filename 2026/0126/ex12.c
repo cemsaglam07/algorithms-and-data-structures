@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// BST node definition
 typedef struct Node {
     int val;
     Node* left;
@@ -12,15 +11,12 @@ void print_tree(Node* root, int depth) {
     if (root == NULL)
         return;
 
-    // Print right subtree
     print_tree(root->right, depth + 1);
 
-    // Print current node
     for (int i = 0; i < depth; i++)
         printf("   ");
     printf("%d\n", root->val);
 
-    // Print left subtree
     print_tree(root->left, depth + 1);
 }
 
