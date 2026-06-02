@@ -16,8 +16,9 @@ void cartesian_product(int pos, int num_sets, int *set_sizes, item_t **sets, ite
     }
 }
 
-void perm(int pos, int k, int n, item_t *val, item_t *sol, int *mark, int *count) {
-    if ( pos >= k ) {
+
+void perm(int pos, int k, int n, int *mark, item_t *val, item_t *sol, int* count) {
+    if (pos >= k) {
         display_sol(sol,k);
         (*count)++;
         return;
@@ -26,25 +27,25 @@ void perm(int pos, int k, int n, item_t *val, item_t *sol, int *mark, int *count
         if (mark[i] == 0 ) { // Item i not used yet
             mark[i] = 1;
             sol[pos] = val[i];
-            perm(pos+1,k,n,val,sol,mark,count);
+            perm(pos+1, k, n, mark, val, sol, count);
             mark[i] = 0;     // Backtracking
         }
     }
 }
 
 void perm_rep(int pos, int k, int n, item_t *val, item_t *sol, int *count) {
-    if ( pos >= k ) {
+    if (pos >= k) {
         display_sol(sol,k);
         (*count)++;
         return;
     }
     for (int i=0; i < n; i++) {
         sol[pos] = val[i];
-        perm_rep(pos+1,k,n,val,sol,count);
+        perm_rep(pos+1, k, n, val, sol, count);
     }
 }
 
-void combinations(int pos, int start, int k, int n, item_t *val, item_t *sol, int *count) {
+void combinations(int pos, int k, int n, int start, item_t *val, item_t *sol, int *count) {
     if (pos >= k) {
         display_sol(*count, sol, k);
         (*count)++;
@@ -52,11 +53,11 @@ void combinations(int pos, int start, int k, int n, item_t *val, item_t *sol, in
     }
     for (int i = start; i < n; i++) {
         sol[pos] = val[i];
-        combinations(pos+1,i+1,k,n,val,sol,count);
+        combinations(pos+1, k, n, i+1, val, sol, count);
     }
 }
 
-void combinations_rep(int pos, int start, int k, int n, item_t *val, item_t *sol, int *count) {
+void combinations_rep(int pos, int k, int n, int start, item_t *val, item_t *sol, int *count) {
     if (pos >= k) {
         display_sol(*count, sol, k);
         (*count)++;
@@ -64,30 +65,25 @@ void combinations_rep(int pos, int start, int k, int n, item_t *val, item_t *sol
     }
     for (int i = start; i < n; i++) {
         sol[pos] = val[i];
-        combinations_rep(pos+1,i,k,n,val,sol,count);
+        combinations_rep(pos+1, k, n, i, val, sol, count);
     }
 }
 
-void powerset(int pos, int n, item_t *val, item_t *sol, 
-              int sol_len, int *count) {
+// Backtracking - Powerset - Binary Tree Like?
+void powerset(int pos, int n, item_t *val, item_t *sol, int sol_len, int *count) {
     if (pos >= n) {
         display_sol(*count, sol, sol_len);
         (*count)++;
         return;
     }
-
-    // Exclude element at pos
-    powerset(pos + 1, n, val, sol, sol_len, count);
-
-    // Include element at pos
+    powerset(pos+1, n, val, sol, sol_len, count); // Exclude
     sol[sol_len] = val[pos];
-    powerset(pos + 1, n, val, sol, sol_len + 1, count);
+    powerset(pos+1, n, val, sol, sol_len+1, count); // Include
 }
 
 void find_best_r(int pos, int n, // problem data
                  int *sol, int sol_len, // current state
                  int *best, int *best_len, int *best_value) {
-    
     // Base case: evaluate complete subset
     if (pos == n) {
         int value = evaluate(sol, sol_len);
@@ -111,3 +107,11 @@ void find_best_r(int pos, int n, // problem data
     }
 }
 
+void min_set_cover(int n, item_t* val, item_t* sol, int* count) {
+    *count = 0;
+    for (int k = 1; k <= n; k++) {
+        if (combinations(0, k, n, 0, val, sol, count))
+            return 1;
+    }
+    return 0;
+}
