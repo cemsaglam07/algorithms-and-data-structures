@@ -4,7 +4,7 @@
 typedef int item_t;
 
 // Implement cartesian product, equivalent to a nested for-loop:
-void cartesian_product(int pos, int num_sets, int *set_sizes, item_t **sets, item_t *sol, int *count) {
+void cartesian_product(int pos, int num_sets, int *set_sizes, item_t** sets, item_t *sol, int *count) {
     if (pos >= num_sets) {
         display_sol(*count, sol, num_sets);
         (*count)++;
@@ -15,7 +15,6 @@ void cartesian_product(int pos, int num_sets, int *set_sizes, item_t **sets, ite
         cartesian_product(pos + 1, num_sets, set_sizes, sets, sol, count);
     }
 }
-
 
 void perm(int pos, int k, int n, int *mark, item_t *val, item_t *sol, int* count) {
     if (pos >= k) {

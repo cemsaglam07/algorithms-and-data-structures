@@ -42,3 +42,8 @@ Ex 13: Product
 Ex 11: 
 Ex 12:
 Ex 13: Kahn's algorithm + DAG
+
+2024-02-13:
+Ex 11: 
+Ex 12:
+Ex 13: Powerset / Best
