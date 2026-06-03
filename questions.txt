@@ -4,55 +4,45 @@ void perm(              int pos, int k, int n,  int *mark,  item_t *val, item_t 
 void perm_rep(          int pos, int k, int n,              item_t *val, item_t *sol, int *count) {
 void combinations(      int pos, int k, int n,  int start,  item_t *val, item_t *sol, int *count) {
 void combinations_rep(  int pos, int k, int n,  int start,  item_t *val, item_t *sol, int *count) {
+void powerset(          int pos, int k, int n,              item_t *val, item_t *sol, int *count) {
 
 
+
+
+void find_best_r(       int pos, int n, item_t *sol, int k, int *best, int *best_len, int *best_value) {
 void cartesian_product( int pos, int num_sets,  int *set_sizes, item_t **sets, item_t *sol, int *count) {
 
-void powerset(          int pos, int n, item_t *val, item_t *sol, int sol_len, int *count) {
-void find_best_r(       int pos, int n,              item_t *sol, int sol_len, int *best, int *best_len, int *best_value) {
 
-
-void combinations(int pos, int k, int n, int start, item_t *val, item_t *sol, int *count) {
-    if (pos >= k) {
+// Backtracking - Powerset - Binary Tree Like?
+void powerset(int pos, int k, int n, item_t *val, item_t *sol, int *count) {
+    if (pos >= n) {
         display_sol(*count, sol, k);
         (*count)++;
         return;
     }
-    for (int i = start; i < n; i++) {
-        sol[pos] = val[i];
-        combinations(pos+1, k, n, i+1, val, sol, count);
-    }
+    powerset(pos+1, k, n, val, sol, count); // Exclude
+    sol[k] = val[pos];
+    powerset(pos+1, k+1, n, val, sol, count); // Include
 }
 
-int combinations(int pos, int k, int n, int start,      int **coverage_matrix, int num_districts,  int* sol, int *count) {
-    if (pos == k) {
-        if (covers_all(coverage_matrix, num_districts, sol, k)) {
-            *count = k;
-            return 1;
+void find_best_r(int pos, int k, int n, // problem data
+                 int *sol, // current state
+                 int *best, int *best_len, int *best_value) {
+
+    if (pos >= n) {
+        int value = evaluate(sol, k);
+        if (is_valid(sol, k) && value > *best_value) {
+            // Update best solution
+            *best_value = value;
+            *best_len = k;
+            display_sol(sol, best, k);
         }
-        return 0;
-    }
-    for (int i = start; i < n; i++) {
-        sol[pos] = i;
-        if (combinations(pos + 1, k, n, i + 1, coverage_matrix, num_districts,  sol, count))
-            return 1;
+        return;
     }
 
-    return 0;
+    find_best_r(pos + 1, n, ..., sol, k, ..., best, best_len, best_value); // Exclude
+    if (can_include(pos)) {
+        sol[k] = pos;
+        find_best_r(pos + 1, n, ..., sol, k + 1, ..., best, best_len, best_value); // Include (with optional pruning)
+    }
 }
-
-int minimize_hospital_count(int n, int val,  int *sol, int *count) {
-    *count = 0;
-    for (int k = 1; k <= n; k++) {
-        if (combinations(0, k, n, 0, val, sol, count))
-            return 1;
-    }
-    return 0;
-}
-
-
-
-
-pos = pos
-k = k
-n = 

@@ -51,8 +51,7 @@ int valid_solution(int** mat, int swtch, int bulb, int sol[], int count) {
     return 1;
 }
 
-int backtrack(int** mat, int swtch, int bulb, int sol[],
-              int* count, int start, int depth, int target_size) {
+int backtrack(int** mat, int swtch, int bulb, int sol[], int* count, int start, int depth, int target_size) {
     if (depth == target_size) {
         if (valid_solution(mat, swtch, bulb, sol, target_size)) {
             *count = target_size;

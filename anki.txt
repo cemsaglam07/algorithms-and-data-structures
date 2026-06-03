@@ -1,0 +1,10 @@
+void powerset(int pos, int k, int n, int* val, int* sol, int* count) {
+    if (pos >= n) {
+        display_count(*count, sol, k);
+        (*count)++;
+        return;
+    }
+    powerset(pos+1, k, n, val, sol, count); // Exclude
+    sol[k] = val[pos];
+    powerset(pos+1, k+1, n, val, sol, count); // Include
+}

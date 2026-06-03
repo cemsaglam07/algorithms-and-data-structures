@@ -70,44 +70,36 @@ void combinations_rep(int pos, int k, int n, int start, item_t *val, item_t *sol
 }
 
 // Backtracking - Powerset - Binary Tree Like?
-void powerset(int pos, int n, item_t *val, item_t *sol, int sol_len, int *count) {
+void powerset(int pos, int k, int n, item_t *val, item_t *sol, int *count) {
     if (pos >= n) {
-        display_sol(*count, sol, sol_len);
+        display_sol(*count, sol, k);
         (*count)++;
         return;
     }
-    powerset(pos+1, n, val, sol, sol_len, count); // Exclude
-    sol[sol_len] = val[pos];
-    powerset(pos+1, n, val, sol, sol_len+1, count); // Include
+    powerset(pos+1, k, n, val, sol, count); // Exclude
+    sol[k] = val[pos];
+    powerset(pos+1, k+1, n, val, sol, count); // Include
 }
 
-void find_best_r(int pos, int n, // problem data
-                 int *sol, int sol_len, // current state
-                 int *best, int *best_len, int *best_value) {
-    // Base case: evaluate complete subset
-    if (pos == n) {
-        int value = evaluate(sol, sol_len);
-        if (is_valid(sol, sol_len) && value > *best_value) {
+void find_best_r(int pos, int k, int n, int *sol, int *best, int *best_len, int *best_value) {
+    if (pos >= n) {
+        int value = evaluate(sol, k);
+        if (is_valid(sol, k) && value > *best_value) {
             // Update best solution
             *best_value = value;
-            *best_len = sol_len;
-            copy_solution(sol, best, sol_len);
+            *best_len = k;
+            display_sol(sol, best, k);
         }
         return;
     }
-
-    // Exclude
-
-    find_best_r(pos + 1, n, ..., sol, sol_len, ..., best, best_len, best_value);
-
-    // Include (with optional pruning)
+    find_best_r(pos + 1, k, n, sol, best, best_len, best_value); // Exclude
     if (can_include(pos)) {
-        sol[sol_len] = pos;
-        find_best_r(pos + 1, n, ..., sol, sol_len + 1, ..., best, best_len, best_value);
+        sol[k] = pos;
+        find_best_r(pos + 1, k + 1, n, sol, best, best_len, best_value); // Include (with optional pruning)
     }
 }
 
-void min_set_cover(int n, item_t* val, item_t* sol, int* count) {
+int min_set_cover(int n, item_t* val, item_t* sol, int* count) {
     *count = 0;
     for (int k = 1; k <= n; k++) {
         if (combinations(0, k, n, 0, val, sol, count))
