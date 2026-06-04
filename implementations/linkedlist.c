@@ -8,6 +8,7 @@ typedef struct node {
     struct node* next;
 } node;
 
+
 node* create_node(int x) {
     node* n = (node*) malloc(sizeof(node));
     if (n == NULL) {
