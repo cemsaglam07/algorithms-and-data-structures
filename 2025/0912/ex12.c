@@ -36,19 +36,13 @@ static int strings_equal(const char *s1, const char *s2) {
 }
 
 int check_isomorphic_tree(tree_t *rootA, tree_t *rootB) {
-    // Base case: both trees are empty
-    if (rootA == NULL && rootB == NULL) {
+    if (rootA == NULL && rootB == NULL) // both trees are empty
         return 1;
-    }
-    // Base case: exactly one tree is empty
-    if (rootA == NULL || rootB == NULL) {
+    if (rootA == NULL || rootB == NULL) // exactly one tree is empty
         return 0;
-    }
-    // Base case:
-    if (!strings_equal(rootA->data, rootB->data)) {
+    if (!strings_equal(rootA->data, rootB->data)) // strings not equal
         return 0;
-    }
-    // Recursive case:
+
     int direct_match = check_isomorphic_tree(rootA->left, rootB->left) &&
                        check_isomorphic_tree(rootA->right, rootB->right);
     int swapped_match = check_isomorphic_tree(rootA->left, rootB->right) &&

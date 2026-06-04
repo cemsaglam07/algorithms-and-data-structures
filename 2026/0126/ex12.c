@@ -20,10 +20,9 @@ void print_tree(Node* root, int depth) {
     print_tree(root->left, depth + 1);
 }
 
-// Utility: create a new node
 Node* new_node(int val) {
     Node* n = malloc(sizeof(Node));
-    if (!n) {
+    if (n == NULL) {
         perror("malloc");
         exit(EXIT_FAILURE);
     }

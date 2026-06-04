@@ -17,7 +17,6 @@ typedef struct queue {
     queue_node* back;
 } queue;
 
-
 void* util_malloc(size_t size);
 tree_node* create_tree_node(int x);
 queue_node* create_queue_node(tree_node* x);

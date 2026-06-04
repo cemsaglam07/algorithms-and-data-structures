@@ -8,13 +8,17 @@ typedef struct node {
     struct node* next;
 } node;
 
-
-node* create_node(int x) {
-    node* n = (node*) malloc(sizeof(node));
-    if (n == NULL) {
+void *util_malloc(size_t size) {
+    void *p = malloc(size);
+    if (p == NULL) {
         perror("malloc");
         exit(EXIT_FAILURE);
     }
+    return p;
+}
+
+node* create_node(int x) {
+    node* n = (node*) util_malloc(sizeof(node));
     n->data = x;
     n->next = NULL;
     return n;
@@ -29,20 +33,20 @@ void free_node(node* n) {
 void traverse(node* head) {
     node* curr = head;
     while (curr != NULL) {
-        printf("%d", curr->data);
+        printf("%d ", curr->data);
         curr = curr->next;
     }
     printf("\n");
 }
 
 node* insert_begin(node* head, int val) {
-    node* n = create(val);
+    node* n = create_node(val);
     n->next = head;
-    return head;
+    return n;
 }
 
 node* insert_end(node* head, int val) {
-    node* n = create(val);
+    node* n = create_node(val);
     if (head == NULL) return n;
     node* curr = head;
     while (curr->next != NULL) {
@@ -53,14 +57,20 @@ node* insert_end(node* head, int val) {
 }
 
 node* insert(node* head, int val, int pos) {
-    if (pos == 0) return insert_begin(head, val);
+    if (pos < 0)
+        return head;
+    if (pos == 0)
+        return insert_begin(head, val);
     node* curr = head;
     int count = 0;
     while (curr != NULL && count < pos - 1) {
         curr = curr->next;
         count++;
     }
-    node* n = create(val);
+    if (curr == NULL) 
+        return head; // out-of-bounds pos
+    node* n = create_node(val);
+    n->next = curr->next;
     curr->next = n;
     return head;
 }
@@ -81,6 +91,7 @@ node* delete_begin(node* head) {
     node* n = head;
     head = head->next;
     free_node(n);
+    return head;
 }
 
 node* delete_end(node* head) {
@@ -98,18 +109,21 @@ node* delete_end(node* head) {
     return head;
 }
 
-node* delete(node* head, int pos) {
-    if (head == NULL) return NULL;
-    if (pos == 0) return delete_begin(head);
+node* delete_at(node* head, int pos) {
+    if (head == NULL || pos < 0)
+        return head;
+    if (pos == 0)
+        return delete_begin(head);
 
     node* curr = head;
     int count = 0;
+
     while (curr != NULL && count < pos - 1) {
         curr = curr->next;
         count++;
     }
-    if (curr->next == NULL) {
-        return NULL;
+    if (curr == NULL || curr->next == NULL) {
+        return head;
     }
     node* tmp = curr->next;
     curr->next = tmp->next;

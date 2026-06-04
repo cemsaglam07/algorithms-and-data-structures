@@ -4,27 +4,27 @@ void swap(int *i, int *j) {
     *j = tmp;
 }
 
-int partition(int A[], int low, int high) {
-    int i = low - 1, j = high, pivot = A[high];
+int partition(int arr[], int low, int high) {
+    int i = low - 1, j = high, pivot = arr[high];
     while (i < j) {
-        while (A[++i] < pivot);
-        while (j > low && A[--j] >= pivot);
+        while (arr[++i] < pivot);
+        while (j > low && arr[--j] >= pivot);
         if (i < j)
-            swap(&A[i], &A[j]);
+            swap(&arr[i], &arr[j]);
     }
-    swap(&A[i], &A[j]);
+    swap(&arr[i], &arr[j]);
     return i;
 }
 
-void quickSortRec(int A[], int low, int high) {
+void quickSortRec(int arr[], int low, int high) {
     if (high <= low)
         return;
-    int c = partition(A, low, high);
-    quickSortRec(A, low, c - 1);
-    quickSortRec(A, c + 1, high);
+    int c = partition(arr, low, high);
+    quickSortRec(arr, low, c - 1);
+    quickSortRec(arr, c + 1, high);
 }
 
-void quickSort(int A[], int n) {
-    quickSortRec(A, 0, n - 1);
+void quickSort(int arr[], int n) {
+    quickSortRec(arr, 0, n - 1);
 }
 
