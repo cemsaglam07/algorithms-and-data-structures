@@ -17,6 +17,7 @@ typedef struct queue {
     queue_node* back;
 } queue;
 
+
 void* util_malloc(size_t size);
 tree_node* create_tree_node(int x);
 queue_node* create_queue_node(tree_node* x);
@@ -100,7 +101,6 @@ tree_node* dequeue(queue* q) {
     return n;
 }
 
-// TRAVERSALS
 void preorder(tree_node* root) {
     if (root == NULL) return;
     printf("%d ", root->data);
@@ -144,7 +144,7 @@ void levelorder(tree_node* root) {
 }
 
 // INSERT
-// inserts level-order
+// inserts level order
 tree_node* insert(tree_node* root, int val) {
     tree_node* n = create_tree_node(val);
     if (root == NULL) {
@@ -181,8 +181,19 @@ tree_node* insert(tree_node* root, int val) {
     free_queue(q);
     return root;
 }
+// inserts BST style
+tree_node* bst_insert(tree_node* root, int val) {
+    if (root == NULL)
+        return create_tree_node(val);
 
-// UTILS
+    if (val < root->data) {
+        root->left = bst_insert(root->left, val);
+    } else {
+        root->right = bst_insert(root->right, val);
+    }
+    return root;
+}
+
 tree_node* find(tree_node* root, int key) {
     if (root == NULL) {
         return NULL;
@@ -196,10 +207,17 @@ tree_node* find(tree_node* root, int key) {
     }
     return find(root->right, key);
 }
-
-int count(tree_node* root) {
-    if (root == NULL) return 0;
-    return 1 + count(root->left) + count(root->right);
+tree_node* bst_find(tree_node* root, int key) {
+    if (root == NULL) {
+        return NULL;
+    }
+    if (key == root->data) {
+        return root;
+    } else if (key < root->data) {
+        return bst_find(root->left, key);
+    } else {
+        return bst_find(root->right, key);
+    }
 }
 
 int count_leaves(tree_node* root) {
@@ -214,7 +232,7 @@ int height(tree_node* root) {
     if (root == NULL)
         return 0;
     int left_height = height(root->left);
-    int right_height = height(root->left);
+    int right_height = height(root->right);
     if (left_height > right_height)
         return 1 + left_height;
     return 1 + right_height;
