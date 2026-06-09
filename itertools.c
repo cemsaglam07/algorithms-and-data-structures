@@ -4,15 +4,15 @@
 typedef int item_t;
 
 // Implement cartesian product, equivalent to a nested for-loop:
-void cartesian_product(int pos, int num_sets, int *set_sizes, item_t** sets, item_t *sol, int *count) {
-    if (pos >= num_sets) {
-        display_sol(*count, sol, num_sets);
+void cartesian_product(int pos, int k, int* n, item_t** val, item_t *sol, int *count) {
+    if (pos >= k) { // k = number of sets
+        display_sol(*count, sol, k);
         (*count)++;
         return;
     }
-    for (int i = 0; i < set_sizes[pos]; i++) {
-        sol[pos] = sets[pos][i];
-        cartesian_product(pos + 1, num_sets, set_sizes, sets, sol, count);
+    for (int i = 0; i < n[pos]; i++) { // n[] = set-sizes array
+        sol[pos] = val[pos][i];
+        cartesian_product(pos+1, k, n, val, sol, count);
     }
 }
 

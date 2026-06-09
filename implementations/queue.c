@@ -12,23 +12,24 @@ typedef struct queue {
     node* back;
 } queue;
 
-node* create_node(int x) {
-    node* n = (node*) malloc(sizeof(node));
-    if (n == NULL) {
+void* util_malloc(size_t size) {
+    void* p = malloc(size);
+    if (p == NULL) {
         perror("malloc");
-        exit(EXIT_FAILURE);
+        exit(EXIT_FAILURE;
     }
+    return p;
+}
+
+node* create_node(int x) {
+    node* n = util_malloc(sizeof(node));
     n->data = x;
     n->next = NULL;
     return n;
 }
 
 queue* create_queue() {
-    queue* q = (queue*) malloc(sizeof(queue));
-    if (q == NULL) {
-        perror("malloc");
-        exit(EXIT_FAILURE);
-    }
+    queue* q = util_malloc(sizeof(queue));
     q->front = NULL;
     q->back = NULL;
     return q;
@@ -39,9 +40,8 @@ int is_empty(queue* q) {
 }
 
 int enqueue(queue* q, int val) {
-    if (q == NULL) {
+    if (q == NULL)
         return 0;
-    }
     node* n = create_node(val);
     if (is_empty(q)) {
         q->front = n;
@@ -53,59 +53,50 @@ int enqueue(queue* q, int val) {
     return 1;
 }
 
-int dequeue(queue* q, int* val) {
-    if (is_empty(q)) {
+int dequeue(queue* q, int* out) {
+    if (is_empty(q))
         return 0;
-    }
     node* n = q->front;
-    if (val != NULL) {
-        *val = n->data;
+    if (out != NULL) {
+        *out = n->data;
     }
     q->front = n->next;
-    if (q->front == NULL) {
+    if (q->front == NULL)
         q->back = NULL;
-    }
     free(n);
     return 1;
 }
 
 int front(queue* q, int* val) {
-    if (is_empty(q)) {
+    if (is_empty(q))
         return 0;
-    }
-    if (val != NULL) {
+    if (val != NULL)
         *val = q->front->data;
-    }
     return 1;
 }
 
 int back(queue* q, int* val) {
-    if (is_empty(q)) {
+    if (is_empty(q))
         return 0;
-    }
-    if (val != NULL) {
+    if (val != NULL)
         *val = q->back->data;
-    }
     return 1;
 }
 
 void free_queue(queue* q) {
-    if (q == NULL) {
+    if (q == NULL)
         return;
-    }
     node* curr = q->front;
-    while (curr != NULL) {
+    while (curr != NULL)
         node* temp = curr;
         curr = curr->next;
         free(temp);
-    }
     free(q);
 }
 
-void traverse(queue* q) {
+void traverse(queue* q)
     if (q == NULL) {
         return;
-    }
     node* curr = q->front;
     while (curr != NULL) {
         printf("%d ", curr->data);
@@ -115,9 +106,8 @@ void traverse(queue* q) {
 }
 
 void reverse(queue* q) {
-    if (q == NULL) {
+    if (q == NULL)
         return;
-    }
     node* prev = NULL;
     node* curr = q->front;
     node* next;
@@ -128,7 +118,7 @@ void reverse(queue* q) {
         curr = next;
     }
     // Swap front and back
-    node* temp = q->front;
+    node* tmp = q->front;
     q->front = q->back;
-    q->back = temp;
+    q->back = tmp;
 }

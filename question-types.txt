@@ -11,12 +11,12 @@ Ex 13: Recursion
 2025-09-12:
 Ex 11: Matrix + malloc
 Ex 12: Tree + Recursion 
-Ex 13: Permutations
+Ex 13: Permutations with Pruning (perm)
 
 2025-06-18:
 Ex 11: Backtracking
 Ex 12: BST + Min-Heap
-Ex 13: Permutations
+Ex 13: Powerset-Best (Min-Cost Hamiltonian Path)
 
 2025-02-10:
 Ex 11: -
@@ -26,7 +26,7 @@ Ex 13: Minimum Set Cover
 2025-01-27:
 Ex 11: -
 Ex 12: Linked List
-Ex 13: Powerset / Best
+Ex 13: 0/1 Knapsack
 
 2024-09-18:
 Ex 11:
@@ -46,4 +46,49 @@ Ex 13: Kahn's algorithm + DAG
 2024-02-13:
 Ex 11: 
 Ex 12:
-Ex 13: Powerset / Best
+Ex 13: 0/1 Knapsack
+
+2023-09-05:
+Ex 11: LCS
+Ex 12: Linked List
+Ex 13: Product (Min Graph Coloring)
+
+2023-06-29:
+Ex 11:
+Ex 12: Tree
+Ex 13: Powerset Best
+
+2023-05-17:
+Ex 11:
+Ex 12:
+Ex 13:
+
+2023-02-24:
+Ex 11:
+Ex 12:
+Ex 13:
+
+2023-02-07:
+Ex 11:
+Ex 12:
+Ex 13:
+
+2022-09-02:
+Ex 11:
+Ex 12:
+Ex 13:
+
+2022-06-27:
+Ex 11:
+Ex 12:
+Ex 13:
+
+2022-02-09:
+Ex 11:
+Ex 12:
+Ex 13:
+
+2022-01-27:
+Ex 11:
+Ex 12:
+Ex 13:

@@ -44,6 +44,7 @@ max_heap* create_heap(int capacity) {
     h->capacity = capacity;
     return h;
 }
+
 void free_heap(max_heap *h) {
     if (h == NULL)
         return;

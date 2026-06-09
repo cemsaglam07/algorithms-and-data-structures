@@ -49,9 +49,8 @@ node* insert_end(node* head, int val) {
     node* n = create_node(val);
     if (head == NULL) return n;
     node* curr = head;
-    while (curr->next != NULL) {
+    while (curr->next != NULL)
         curr = curr->next;
-    }
     curr->next = n;
     return head;
 }
@@ -78,9 +77,8 @@ node* insert(node* head, int val, int pos) {
 node* find(node* head, int val) {
     node* curr = head;
     while (curr != NULL) {
-        if (curr->data == val) {
+        if (curr->data == val)
             return curr;
-        } 
         curr = curr->next;
     }
     return NULL;
@@ -114,17 +112,14 @@ node* delete_at(node* head, int pos) {
         return head;
     if (pos == 0)
         return delete_begin(head);
-
     node* curr = head;
     int count = 0;
-
     while (curr != NULL && count < pos - 1) {
         curr = curr->next;
         count++;
     }
-    if (curr == NULL || curr->next == NULL) {
+    if (curr == NULL || curr->next == NULL)
         return head;
-    }
     node* tmp = curr->next;
     curr->next = tmp->next;
     free_node(tmp);

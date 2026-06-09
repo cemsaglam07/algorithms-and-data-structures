@@ -12,23 +12,24 @@ typedef struct stack {
     int size;
 } stack;
 
-node* create_node(int x) {
-    node* n = (node*) malloc(sizeof(node));
-    if (n == NULL) {
+void* util_malloc(size_t size) {
+    void* p = malloc(size);
+    if (p == NULL) {
         perror("malloc");
-        exit(EXIT_FAILURE);
+        exit(EXIT_FAILURE;
     }
+    return p;
+}
+
+node* create_node(int x) {
+    node* n = util_malloc(sizeof(node));
     n->data = x;
     n->next = NULL;
     return n;
 }
 
 stack* create_stack() {
-    stack* s = (stack*) malloc(sizeof(stack));
-    if (s == NULL) {
-        perror("malloc");
-        exit(EXIT_FAILURE);
-    }
+    stack* s = malloc(sizeof(stack));
     s->top = NULL;
     s->size = 0;
     return s;
@@ -39,9 +40,8 @@ int is_empty(stack* s) {
 }
 
 int push(stack* s, int val) {
-    if (s == NULL) {
+    if (s == NULL)
         return 0;
-    }
     node* n = create_node(val);
     n->next = s->top;
     s->top = n;
@@ -50,13 +50,12 @@ int push(stack* s, int val) {
 }
 
 // val will store the popped value
-int pop(stack* s, int* val) {
-    if (is_empty(s)) {
+int pop(stack* s, int* out) {
+    if (is_empty(s))
         return 0;
-    }
     node* n = s->top;
-    if (val != NULL) {
-        *val = n->data;
+    if (out != NULL) {
+        *out = n->data;
     }
     s->top = s->top->next;
     free(n);
@@ -65,27 +64,23 @@ int pop(stack* s, int* val) {
 }
 
 // val will store the peeked value
-int peek(stack* s, int* val) {
-    if (is_empty(s)) {
+int peek(stack* s, int* out) {
+    if (is_empty(s))
         return 0;
-    }
-    if (val != NULL) {
-        *val = s->top->data;
-    }
+    if (out != NULL)
+        *out = s->top->data;
     return 1;
 }
 
 int stack_size(stack* s) {
-    if (s == NULL) {
+    if (s == NULL)
         return 0;
-    }
     return s->size;
 }
 
 void free_stack(stack* s) {
-    if (s == NULL) {
+    if (s == NULL)
         return;
-    }
     node* curr = s->top;
     while (curr != NULL) {
         node* tmp = curr;

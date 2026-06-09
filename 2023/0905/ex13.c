@@ -10,20 +10,17 @@ int isCorrect(int vertex, int **matrix, int *colors, int color, int n) {
     return 1;
 }
 
-int generate_color(int vertex, int **matrix, int *colors, int numColors, int n) {
-    if (vertex == n) {
+// Cartesian product
+int generate_color(int pos, int k, int n, int** val, int* sol) {
+    if (pos == k) {
         return 1;
     }
-
-    for (int color = 1; color <= numColors; color++) {
-        if (isCorrect(vertex, matrix, colors, color, n)) {
-            colors[vertex] = color;
-
-            if (generate_color(vertex + 1, matrix, colors, numColors, n)) {
+    for (int i = 1; i <= n; i++) {
+        if (isCorrect(pos, val, sol, i, k)) {
+            sol[pos] = i;
+            if (generate_color(pos+1, k, n, val, sol))
                 return 1;
-            }
-
-            colors[vertex] = 0;
+            sol[pos] = 0;
         }
     }
 
