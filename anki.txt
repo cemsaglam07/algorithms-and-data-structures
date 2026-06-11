@@ -1,3 +1,0 @@
-void enqueue(queue* q, int val) {
-    
-}

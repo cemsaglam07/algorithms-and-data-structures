@@ -196,29 +196,24 @@ tree_node* bst_insert(tree_node* root, int val) {
 }
 
 tree_node* find(tree_node* root, int key) {
-    if (root == NULL) {
+    if (root == NULL)
         return NULL;
-    }
-    if (root->data == key) {
+    if (root->data == key)
         return root;
-    }
     tree_node* left_res = find(root->left, key);
-    if (left_res != NULL) {
+    if (left_res != NULL)
         return left_res;
-    }
     return find(root->right, key);
 }
 tree_node* bst_find(tree_node* root, int key) {
-    if (root == NULL) {
+    if (root == NULL)
         return NULL;
-    }
-    if (key == root->data) {
+    if (key == root->data)
         return root;
-    } else if (key < root->data) {
+    else if (key < root->data)
         return bst_find(root->left, key);
-    } else {
+    else
         return bst_find(root->right, key);
-    }
 }
 
 int count_leaves(tree_node* root) {
