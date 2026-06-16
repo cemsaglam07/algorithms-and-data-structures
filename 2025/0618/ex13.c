@@ -92,7 +92,7 @@ static int better_solution(int cost, int n3, int n1, int bestCost, int bestN3, i
     return n1 < bestN1;
 }
 
-static void visit_r(int **board, int **bestBoard, int n, int row, int col, int pos, int cost,
+static void visit_r(int pos, int **board, int **bestBoard, int n, int row, int col, int cost,
                     int n3, int n1, int *found, int *bestCost, int *bestN3, int *bestN1) {
     if (*found && cost > *bestCost)
         return;
@@ -124,7 +124,7 @@ static void visit_r(int **board, int **bestBoard, int n, int row, int col, int p
                 board[newRow][newCol] = pos;
 
                 // backtrack with updated param
-                visit_r(board, bestBoard, n, newRow, newCol, pos + 1, cost + move_cost(dist), n3 + (dist == 3),
+                visit_r(pos + 1, board, bestBoard, n, newRow, newCol,  cost + move_cost(dist), n3 + (dist == 3),
                         n1 + (dist == 1), found, bestCost, bestN3, bestN1);
 
                 // undo choice
@@ -137,25 +137,19 @@ static void visit_r(int **board, int **bestBoard, int n, int row, int col, int p
 float visit(int** board, int n, int r, int c) {
     if (board == NULL || n <= 0 || !in_board(n, r, c))
         return 0.0f;
-
     int **bestBoard = alloc_matrix(n);
     init_board(board, n, -1);
     init_board(bestBoard, n, -1);
-
     board[r][c] = 0;
-
     int found = 0;
     int bestCost = INT_MAX;
     int bestN3 = -1;
     int bestN1 = INT_MAX;
-
-    visit_r(board, bestBoard, n, r, c, 1, 0, 0, 0, &found, &bestCost, &bestN3, &bestN1);
-
+    visit_r(1, board, bestBoard, n, r, c, 0, 0, 0, &found, &bestCost, &bestN3, &bestN1);
     if (!found) {
         free_matrix(bestBoard, n);
         return 0.0f;
     }
-
     copy_board(board, bestBoard, n);
     free_matrix(bestBoard, n);
 

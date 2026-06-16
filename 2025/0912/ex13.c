@@ -33,11 +33,9 @@ def backtrack(params):
     if base_case_condition:
         save_result
         return
-
     for choice in choices:
         if violates_constraints:
             continue
-
         make_choice
         backtrack(updated_params)
         undo_choice  # Backtracking Step
@@ -54,7 +52,7 @@ void disp_sol(int* path, int path_len, int cost) {
     printf(" ; cost = %d\n", cost);
 }
 
-void backtrack(int pos, int n, int** val, int current, int dest, int budget, int* mark, int* sol, int cost) {
+void perm(int pos, int n, int** val, int current, int dest, int budget, int* mark, int* sol, int cost) {
     if (current == dest) { // instead of k, we use curr and dest
         disp_sol(sol, pos, cost);
         return;
@@ -64,7 +62,7 @@ void backtrack(int pos, int n, int** val, int current, int dest, int budget, int
         if (mark[i] == 0 && edge_cost != 0 && cost + edge_cost <= budget) {
             mark[i] = 1;
             sol[pos] = i;
-            backtrack(pos+1, n, val, i, dest, budget, mark, sol, cost + edge_cost);
+            perm(pos+1, n, val, i, dest, budget, mark, sol, cost + edge_cost);
             mark[i] = 0;
         }
     }
@@ -86,7 +84,7 @@ void find_all_paths(int **m, int n, int src_city, int dest_city, int budget) {
 
     visited[src_city] = 1;
     path[0] = src_city;
-    backtrack(1, m, n, src_city, dest_city, budget, visited, path, 0);
+    perm(1, m, n, src_city, dest_city, budget, visited, path, 0);
 
     free(visited);
     free(path);

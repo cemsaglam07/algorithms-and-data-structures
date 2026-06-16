@@ -1,94 +1,71 @@
+/*
+Write a function to partition an array of integer values in a set of blocks satisfying some.texific properties.
+The prototype of the function is the following one:
+void partition (int *vet, int n, int k);
+The function receives:
+An array on integer values vet.
+The size of the array n.
+An integer value k (smaller or equal to n).
+and it partitions the n values stored in vet in k blocks (i.e., subsets) such that:
+1. The number of values included in each block varies by at most one.
+2. If Si is the sum of the values contained in each block, the variance of the Si values must be minimum (among all
+possible partitions of the values).
+Please, remind that given k values Si their average and variance can be computed as:
+A(Si) = (S1 + S2 + ... + Sk)/k
+V (Si) = (∑(Si −mean(Si))2)/(k −1)
+For example, let us suppose that vet = 1, 2, 3, 4, 5, n = 5, and k = 2. We have to generate all partitions of vet
+with k=2 blocks. A few of these partitions are the following: {(1), (2, 3, 4, 5)}, {(1, 2), (3, 4, 5)}, {(3, 5), (1, 2, 4)}, etc.
+For the first one, i.e., {(1), (2, 3, 4, 5)}, the first block has one element and the second block has four elements; thus,
+the partition does not satisfy constraint number 1 and must be discarded. For the last one, i.e., {(3, 5), (1, 2, 4)},
+S1 = (3 + 5) = 8 and S2 = (1 + 2 + 4) = 7, thus:
+A(Si) = (8 + 7)/2 = 7.5
+V (Si) = ((8 −7.5)2 + (7 −7.5)2)/(k −1) = (0.25 + 0.25)/1 = 0.5
+The program must display the partition of the values in vet for which the value V(Si) is minimum
+*/
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
+#include <ctype.h>
+#include <limits.h>
+#include <float.h>
 
-
-void copy_arr(int *src, int *dst, int n) {
-	for (int i = 0; i < n; i++)
-		src[i] = dst[i];
+void* util_malloc(size_t size) {
+    void* p = malloc(size);
+    if (p == NULL) {
+        perror("malloc");
+        exit(EXIT_FAILURE);
+    }
+    return p;
 }
 
-void assign_partitions(int *vet, int n, int k, int *partitions, int *best_partitions) {
-	// just a wrapper to the recursive call
-	float best_var = -1; // an impossible value, no mark that there is no best_var at the moment
-	find_best_r(vet, n, k, partitions, best_partitions, &best_var, 0);
+void* util_calloc(size_t num, size_t size) {
+    void* p = calloc(num, size);
+    if (p == NULL) {
+        perror("calloc");
+        exit(EXIT_FAILURE);
+    }
+    return p;
 }
 
-int is_valid(int* sol, int n, int k) {
-	int min = n / k;
-	int max = n / k + 1;
-	for (int i = 1; i <= k; i++) {
-		int count = 0;
-		for (int j = 0; j < n; j++) {
-			if (sol[j] == i)
-				count++;
-		}
-		if (count < min || count > max)
-			return 0;
-	}
-	return 1;
+void part(int pos, int k, int n, int* val, int* sol, int curr_var, int* best, int* best_len) {
+    if (pos >= n) {
+        // check if subsets are correct:
+        int* freq = util_calloc(k, sizeof(int));
+        for (int i = 0; i < n; i++) {
+            if (freq())
+            freq[sol[i]]++;
+        }
+        for (int i = 0; i < k; i++) {
+            if (freq[i] == 0) {
+                free(freq);
+                return;
+            }
+        }
+
+        // check if it should be discarded:
+        // ...
+        
+    }
+
 }
 
-float variance(int *vet, int *partitions, int n, int k) {
-	int p, i;
-	// let's compute k sums (starting with index 1)
-	int* sums = calloc(k + 1, sizeof(int));
-	// let's collect the sum for each partition index
-	for (p = 1; p <= k; p++) {
-		for (i = 0; i < n; i++) {
-			if (partitions[i] == p)
-				sums[p] += vet[i];
-		}
-	}
-	// let's compute the average
-	float average = 0;
-	for (p = 1; p <= k; p++)
-		average += sums[p];
-	average = average / k; // float / int is promoted to float / float
-	// now the variance
-	float variance = 0;
-	for (p = 1; p <= k; p++) {
-		float delta = sums[p] - average;
-		delta *= delta;
-		variance += delta;
-	}
-	variance = variance / (k - 1);
-	return variance;
-}
-
-void find_best_r(int pos, int k, int n, int *val, int *sol, int *best, float *best_value) {
-	if (pos == n) {
-		if (is_valid(sol, n, k) == 1) {
-			float value = variance(val, sol, n, k);
-			if (*best_value == -1 || value < *best_value) {
-				copy_partitions(sol, best, n);
-				*best_value = value;
-			}
-		}
-		return;
-	}
-	for (int i = 1; i <= k; i++) {
-		sol[pos] = i;
-		find_best_r(pos + 1, k, n, val, sol, best, best_value);
-	}
-}
-
-
-
-int main() {
-	int vet[] = {1, 2, 3, 4, 5};
-	partition(vet, 5, 4);
-	int* partitions = (int *) calloc(5, sizeof(int));
-	int* best_partitions = (int*) calloc(5, sizeof(int));
-	assign_partitions(vet, 5, 4, partitions, best_partitions);
-	// show the result
-	for (int p = 1; p <= 4; p++) {
-		printf(" partition %d: ", p);
-		for (int i = 0; i < 5; i++) {
-			if (best_partitions[i] == p)
-				printf(" %d", vet[i]);
-		}
-		printf("\n");
-	}
-	return 0;
-}
+void part

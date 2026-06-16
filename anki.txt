@@ -1,0 +1,11 @@
+int dr[8] = {};
+int dc[8] = {};
+
+typedef struct cell {
+    int row;
+    int col;
+    int data;
+} cell;
+
+void percolation(int k, int r, int c, int** map, cell* sol, int* visited,
+                int* sol)

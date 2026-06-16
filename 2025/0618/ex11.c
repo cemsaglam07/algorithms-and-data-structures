@@ -47,6 +47,7 @@ int search_recursive(char **mat, int n, char *s, int pos, int r, int c, int **vi
     
     // make choice
     visited[r][c] = 1;
+    
     // update params and backtrack
     for (int d = 0; d < 8; d++) {
         int nr = r + dr[d];
